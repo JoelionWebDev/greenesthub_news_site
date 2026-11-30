@@ -4,7 +4,7 @@
  *
  * RULES (read before editing):
  * - Every price comes from a published survey or report. Never invent one.
- * - PRICES VERIFIED 23 November 2026: every row below was checked line
+ * - PRICES VERIFIED 30 November 2026: every row below was checked line
  *   by line against its cited source. Any price that cannot be re-confirmed
  *   against a published source must be REMOVED, not carried forward.
  * - WFP rows are averages across the Borno markets in that month's WFP
@@ -15,12 +15,13 @@
  *   date must show.
  * - This file is updated every Monday by the market-prices cron, which
  *   checks the latest food-price news (Nairametrics Food Price Watch,
- *   BusinessDay market surveys, NBS Selected Food Prices Watch, WFP, Lagos
- *   State Ministry of Agriculture tracker; Numbeo/CityCost for Africa).
+ *   BusinessDay market surveys, NBS Selected Food Prices Watch, WFP, NAERLS
+ *   weekly market survey, Lagos State Ministry of Agriculture tracker;
+ *   Numbeo/CityCost for Africa).
  * - When updating, change MARKET_PRICES_UPDATED to the new date.
  */
 
-export const MARKET_PRICES_UPDATED = '23 November 2026';
+export const MARKET_PRICES_UPDATED = '30 November 2026';
 
 export type RegionPrice = {
   /** e.g. "Lagos (South-West)" */
@@ -65,9 +66,9 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       {
         region: 'Lagos (South-West)',
         market: 'Lagos markets',
-        price: '₦51,000 – ₦53,000',
-        unit: 'per 50kg bag (imported)',
-        date: 'Oct 2026',
+        price: '₦62,000',
+        unit: 'per 50kg bag (imported long-grain)',
+        date: 'Nov 2026',
         source: 'Lagos State Ministry of Agriculture tracker',
       },
       {
@@ -126,6 +127,14 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         date: '15 Nov 2026',
         source: 'WFP market monitoring (HDX)',
       },
+      {
+        region: 'Borno (North-East)',
+        market: 'Monday Market, Maiduguri',
+        price: '₦75,000',
+        unit: 'per 100kg bag (milled)',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
+      },
     ],
   },
   {
@@ -172,6 +181,22 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         date: '15 Nov 2026',
         source: 'WFP market monitoring (HDX)',
       },
+      {
+        region: 'Abia (South-East)',
+        market: 'Umuahia',
+        price: '₦66,500',
+        unit: 'per 100kg bag (white)',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
+      },
+      {
+        region: 'Niger (North-Central)',
+        market: 'Bida',
+        price: '₦37,000',
+        unit: 'per 100kg bag (white)',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
+      },
     ],
   },
   {
@@ -209,6 +234,14 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         unit: 'per kg (white)',
         date: 'May 2026',
         source: 'NBS Selected Food Prices Watch',
+      },
+      {
+        region: 'Niger (North-Central)',
+        market: 'Bida',
+        price: '₦22,000',
+        unit: 'per 50kg bag',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
       },
     ],
   },
@@ -272,6 +305,14 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         date: '15 Nov 2026',
         source: 'WFP market monitoring (HDX)',
       },
+      {
+        region: 'Port Harcourt (South-South)',
+        market: 'Creek Road',
+        price: '₦135,000',
+        unit: 'per 100kg bag (brown)',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
+      },
     ],
   },
   {
@@ -319,10 +360,10 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       {
         region: 'Lagos (South-West)',
         market: 'Lagos markets',
-        price: '₦1,975',
+        price: '₦1,000',
         unit: 'per kg',
-        date: 'May 2026',
-        source: 'NBS Selected Food Prices Watch',
+        date: 'Nov 2026',
+        source: 'Lagos State Ministry of Agriculture tracker',
       },
       {
         region: 'Ekiti (South-West)',
@@ -362,6 +403,14 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         date: 'Nov 2026',
         source: 'Daily Trust market survey',
       },
+      {
+        region: 'Yobe (North-East)',
+        market: 'Sunday Market, Damaturu',
+        price: '₦35,000',
+        unit: 'per 100kg bag',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
+      },
     ],
   },
   {
@@ -383,6 +432,14 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         unit: 'per 100kg bag',
         date: 'Nov 2026',
         source: 'Daily Trust market survey',
+      },
+      {
+        region: 'Yobe (North-East)',
+        market: 'Sunday Market, Damaturu',
+        price: '₦25,000',
+        unit: 'per 100kg bag (white)',
+        date: '15 Nov 2026',
+        source: 'NAERLS weekly market survey',
       },
     ],
   },
@@ -416,7 +473,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Kenya',
     city: 'Nairobi',
     commodity: 'White rice',
-    price: 'KSh 259',
+    price: 'KSh 251',
     unit: 'per kg',
     date: 'Nov 2026',
     source: 'Numbeo',
@@ -445,7 +502,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     commodity: 'Maize (white)',
     price: 'KSh 4,719',
     unit: 'per 90kg sack',
-    date: 'Nov 2026',
+    date: '23 Nov 2026',
     source: 'WRSC weekly market analysis',
   },
   {
@@ -454,14 +511,14 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     commodity: 'Beans (Rosecoco)',
     price: 'KSh 13,928',
     unit: 'per 90kg sack',
-    date: 'Nov 2026',
+    date: '23 Nov 2026',
     source: 'WRSC weekly market analysis',
   },
   {
     country: 'Kenya',
     city: 'Nairobi',
     commodity: 'Tomatoes',
-    price: 'KSh 146',
+    price: 'KSh 149',
     unit: 'per kg',
     date: 'Nov 2026',
     source: 'Numbeo',
@@ -470,7 +527,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Accra',
     commodity: 'Tomatoes',
-    price: '₵43',
+    price: '₵42',
     unit: 'per kg',
     date: 'Nov 2026',
     source: 'CityCost',
