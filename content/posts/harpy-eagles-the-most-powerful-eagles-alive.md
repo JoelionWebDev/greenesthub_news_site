@@ -3,7 +3,7 @@ title: "Harpy Eagles: The Most Powerful Eagles Alive"
 slug: harpy-eagles-the-most-powerful-eagles-alive
 category: wild-animals
 excerpt: "High in the rainforest canopy, a harpy eagle waits with talons like a bear's claws. Follow one eagle through a morning hunt in the tallest trees."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/harpy-eagles-the-most-powerful-eagles-alive.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

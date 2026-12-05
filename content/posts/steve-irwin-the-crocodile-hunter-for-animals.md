@@ -3,7 +3,7 @@ title: "Steve Irwin: The Crocodile Hunter for Animals"
 slug: steve-irwin-the-crocodile-hunter-for-animals
 category: animals-and-humans
 excerpt: "Steve Irwin grew up among crocodiles, built Australia Zoo and showed the world that wild animals are worth protecting. This is his story."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/steve-irwin-the-crocodile-hunter-for-animals.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

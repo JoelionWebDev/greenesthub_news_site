@@ -3,7 +3,7 @@ title: "Society Finches: The Friendly Little Songbirds"
 slug: society-finches-the-friendly-little-songbirds
 category: domestic-animals
 excerpt: "Two little brown-and-white finches wake up singing in a sunny aviary. Follow Pip and Poppy through a day of songs, baths and naps in their home."
-coverImage: /images/category-domestic.jpg
+coverImage: /images/posts/society-finches-the-friendly-little-songbirds.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

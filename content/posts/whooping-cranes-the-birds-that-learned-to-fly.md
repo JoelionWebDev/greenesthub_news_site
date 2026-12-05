@@ -3,7 +3,7 @@ title: "How People Taught Whooping Cranes to Fly"
 slug: whooping-cranes-the-birds-that-learned-to-fly
 category: animals-and-humans
 excerpt: "In 1941 only 15 whooping cranes were left in the wild. Then people hatched a plan: breed them, and teach the young to migrate by following a tiny aircraft."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/whooping-cranes-the-birds-that-learned-to-fly.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

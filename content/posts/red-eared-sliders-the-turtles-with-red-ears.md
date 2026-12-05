@@ -3,7 +3,7 @@ title: "Pet Red-Eared Sliders: Turtles With Red Ears"
 slug: red-eared-sliders-the-turtles-with-red-ears
 category: domestic-animals
 excerpt: "A red-eared slider can live for decades, so keeping one is a long promise. Here is what these turtles need: tank, water, basking spot, food and care."
-coverImage: /images/category-domestic.jpg
+coverImage: /images/posts/red-eared-sliders-the-turtles-with-red-ears.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

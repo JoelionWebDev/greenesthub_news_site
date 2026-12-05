@@ -3,7 +3,7 @@ title: "Jadav Payeng: The Man Who Grew a Forest"
 slug: jadav-payeng-the-man-who-grew-a-forest
 category: animals-and-humans
 excerpt: "Read how one teenager on Majuli island started planting trees in 1979 and kept going until a bare sandbar became the living Molai forest."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/jadav-payeng-the-man-who-grew-a-forest.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

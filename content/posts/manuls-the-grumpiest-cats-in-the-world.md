@@ -3,7 +3,7 @@ title: "The Manul: The Grumpiest Cat in the World"
 slug: manuls-the-grumpiest-cats-in-the-world
 category: wild-animals
 excerpt: "The manul looks like the grumpiest cat on Earth, but its frown is a clever disguise. See how this fluffy hunter survives the freezing steppes."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/manuls-the-grumpiest-cats-in-the-world.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

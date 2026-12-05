@@ -3,7 +3,7 @@ title: "Jane Goodall: Listening to Chimpanzees"
 slug: jane-goodall-the-woman-who-listened-to-chimpanzees
 category: animals-and-humans
 excerpt: "Discover how Jane Goodall's work at Gombe Stream in 1960 changed what scientists thought about chimpanzees, and how Roots & Shoots carries her work on."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/jane-goodall-the-woman-who-listened-to-chimpanzees.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

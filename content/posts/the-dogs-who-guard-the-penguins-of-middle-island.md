@@ -3,7 +3,7 @@ title: "The Dogs Who Guard the Penguins of Middle Island"
 slug: the-dogs-who-guard-the-penguins-of-middle-island
 category: animals-and-humans
 excerpt: "Follow a Maremma sheepdog through a day guarding little penguins on Middle Island, and learn how the project brought the colony back from the edge."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/the-dogs-who-guard-the-penguins-of-middle-island.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

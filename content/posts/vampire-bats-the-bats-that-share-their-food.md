@@ -3,7 +3,7 @@ title: "Vampire Bats: The Bats That Share Their Food"
 slug: vampire-bats-the-bats-that-share-their-food
 category: wild-animals
 excerpt: "A vampire bat drinks blood — but the real surprise is what it does next. Discover the food-sharing friendship that helps these bats survive the night."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/vampire-bats-the-bats-that-share-their-food.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

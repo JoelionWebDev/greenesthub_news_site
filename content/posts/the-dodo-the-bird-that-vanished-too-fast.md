@@ -3,7 +3,7 @@ title: "The Dodo: The Bird That Vanished Too Fast"
 slug: the-dodo-the-bird-that-vanished-too-fast
 category: wild-animals
 excerpt: "In less than a century, the dodo went from an island bird nobody knew to a bird nobody would ever see again. Here is what happened on Mauritius."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/the-dodo-the-bird-that-vanished-too-fast.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

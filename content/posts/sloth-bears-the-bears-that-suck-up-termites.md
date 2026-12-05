@@ -3,7 +3,7 @@ title: "Sloth Bears: The Bears That Suck Up Termites"
 slug: sloth-bears-the-bears-that-suck-up-termites
 category: wild-animals
 excerpt: "A sloth bear has no front teeth and a snout like a vacuum cleaner, yet it feasts on termites. See how this unusual bear turns a missing tooth into a tool."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/sloth-bears-the-bears-that-suck-up-termites.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

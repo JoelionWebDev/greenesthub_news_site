@@ -3,7 +3,7 @@ title: "Tardigrades: The Tiny Animals That Survived Space"
 slug: tardigrades-the-tiny-animals-that-survived-space
 category: wild-animals
 excerpt: "A tardigrade is smaller than a grain of sand, yet some survived open space in 2007. Find out how this tiny animal dries out, waits, and wakes again."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/tardigrades-the-tiny-animals-that-survived-space.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

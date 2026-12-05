@@ -3,7 +3,7 @@ title: "King Snakes: The Snakes That Eat Rattlesnakes"
 slug: king-snakes-the-snakes-that-eat-rattlesnakes
 category: domestic-animals
 excerpt: "A king snake can swallow a rattlesnake whole and shrug off its venom. Compare the two snakes side by side and find out what makes the king snake win."
-coverImage: /images/category-domestic.jpg
+coverImage: /images/posts/king-snakes-the-snakes-that-eat-rattlesnakes.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

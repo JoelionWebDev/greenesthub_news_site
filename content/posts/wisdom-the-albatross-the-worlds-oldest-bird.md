@@ -3,7 +3,7 @@ title: "Wisdom the Albatross: The World's Oldest Bird"
 slug: wisdom-the-albatross-the-worlds-oldest-bird
 category: animals-and-humans
 excerpt: "Banded in 1956 and still raising chicks in her seventies, Wisdom is the oldest known wild bird on Earth. Follow the life of this Laysan albatross."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/wisdom-the-albatross-the-worlds-oldest-bird.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

@@ -3,7 +3,7 @@ title: "Golden Pheasants: The Most Colourful Birds"
 slug: golden-pheasants-the-most-colourful-birds
 category: domestic-animals
 excerpt: "The male golden pheasant glows like a sunset; the female vanishes into the forest floor. Compare the two and explore their mountain home in central China."
-coverImage: /images/category-domestic.jpg
+coverImage: /images/posts/golden-pheasants-the-most-colourful-birds.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

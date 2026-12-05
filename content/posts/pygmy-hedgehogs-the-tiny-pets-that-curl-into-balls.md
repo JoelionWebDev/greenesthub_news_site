@@ -3,7 +3,7 @@ title: "Pygmy Hedgehogs: Pets That Curl into Balls"
 slug: pygmy-hedgehogs-the-tiny-pets-that-curl-into-balls
 category: domestic-animals
 excerpt: "An African pygmy hedgehog curls into a spiky ball when scared, but gentle care can turn it into a friendly pet. Learn what it eats, needs, and enjoys."
-coverImage: /images/category-domestic.jpg
+coverImage: /images/posts/pygmy-hedgehogs-the-tiny-pets-that-curl-into-balls.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

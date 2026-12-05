@@ -3,7 +3,7 @@ title: "The Christmas Bird Count: Birds for Science"
 slug: the-christmas-bird-count-counting-birds-for-science
 category: animals-and-humans
 excerpt: "Learn how Frank Chapman's Christmas Day idea in 1900 became the world's longest-running bird survey, and how your family can join the count this winter."
-coverImage: /images/category-humans.jpg
+coverImage: /images/posts/the-christmas-bird-count-counting-birds-for-science.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

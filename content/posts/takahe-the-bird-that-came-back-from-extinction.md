@@ -3,7 +3,7 @@ title: "Takahe: The Bird That Came Back from Extinction"
 slug: takahe-the-bird-that-came-back-from-extinction
 category: wild-animals
 excerpt: "The takahe was declared extinct, then found alive in a remote New Zealand valley in 1948. Follow the doctor whose hunch brought a lost bird back to life."
-coverImage: /images/category-wild.jpg
+coverImage: /images/posts/takahe-the-bird-that-came-back-from-extinction.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---

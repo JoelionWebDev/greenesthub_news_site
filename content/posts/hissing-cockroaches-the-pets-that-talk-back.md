@@ -3,7 +3,7 @@ title: "Hissing Cockroaches: The Pets That Talk Back"
 slug: hissing-cockroaches-the-pets-that-talk-back
 category: domestic-animals
 excerpt: "Find out how a classroom cockroach from Madagascar makes its famous hiss, why teachers keep these insects as pets, and what they eat and get up to all day."
-coverImage: /images/category-domestic.jpg
+coverImage: /images/posts/hissing-cockroaches-the-pets-that-talk-back.jpg
 date: 2026-12-04
 author: "Greennest Hub"
 ---
