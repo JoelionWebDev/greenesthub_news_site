@@ -34,13 +34,26 @@ function readPostFile(fileName: string): PostMeta | null {
   const slug = typeof data.slug === 'string' && data.slug ? data.slug : fileSlug;
   if (typeof data.title !== 'string' || !data.title) return null;
   if (typeof data.category !== 'string' || !data.category) return null;
+  // Frontmatter dates are written unquoted (date: 2026-12-04), so YAML
+  // parses them into Date objects, not strings. The old
+  // `typeof data.date === 'string'` check therefore failed for EVERY post
+  // and all of them fell back to '2026-11-14' — every post tied on date,
+  // and the sort tiebreak (slug, alphabetical) put the Aardvarks first on
+  // the homepage "Newest blogs" list. Accept Date objects too.
+  const dateValue = data.date;
+  const date =
+    typeof dateValue === 'string'
+      ? dateValue
+      : dateValue instanceof Date && !Number.isNaN(dateValue.getTime())
+        ? dateValue.toISOString().slice(0, 10)
+        : '2026-11-14';
   return {
     title: data.title,
     slug,
     category: data.category,
     excerpt: typeof data.excerpt === 'string' ? data.excerpt : '',
     coverImage: typeof data.coverImage === 'string' ? data.coverImage : '/images/hero-lion.jpg',
-    date: typeof data.date === 'string' ? data.date : '2026-11-14',
+    date,
     author: typeof data.author === 'string' ? data.author : 'Greennest Hub',
     fileSlug,
   };
