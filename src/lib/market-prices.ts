@@ -4,7 +4,7 @@
  *
  * RULES (read before editing):
  * - Every price comes from a published survey or report. Never invent one.
- * - PRICES VERIFIED 30 November 2026: every row below was checked line
+ * - PRICES VERIFIED 7 December 2026: every row below was checked line
  *   by line against its cited source. Any price that cannot be re-confirmed
  *   against a published source must be REMOVED, not carried forward.
  * - WFP rows are averages across the Borno markets in that month's WFP
@@ -16,12 +16,12 @@
  * - This file is updated every Monday by the market-prices cron, which
  *   checks the latest food-price news (Nairametrics Food Price Watch,
  *   BusinessDay market surveys, NBS Selected Food Prices Watch, WFP, NAERLS
- *   weekly market survey, Lagos State Ministry of Agriculture tracker;
- *   Numbeo/CityCost for Africa).
+ *   weekly market survey, Lagos State Ministry of Agriculture tracker,
+ *   KNBS CPI report (Kenya); Numbeo/CityCost for Africa).
  * - When updating, change MARKET_PRICES_UPDATED to the new date.
  */
 
-export const MARKET_PRICES_UPDATED = '30 November 2026';
+export const MARKET_PRICES_UPDATED = '7 December 2026';
 
 export type RegionPrice = {
   /** e.g. "Lagos (South-West)" */
@@ -66,8 +66,8 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       {
         region: 'Lagos (South-West)',
         market: 'Lagos markets',
-        price: '₦62,000',
-        unit: 'per 50kg bag (imported long-grain)',
+        price: '₦68,875',
+        unit: 'per 50kg bag (imported long-grain, state average)',
         date: 'Nov 2026',
         source: 'Lagos State Ministry of Agriculture tracker',
       },
@@ -448,7 +448,7 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
 /** National averages (NBS Selected Food Prices Watch, May 2026, per kg). */
 export const NATIONAL_AVERAGES: { commodity: string; price: string }[] = [
   { commodity: 'Local rice (short-grain)', price: '₦1,905 per kg' },
-  { commodity: 'Local rice (long-grain)', price: '₦2,246 per kg' },
+  { commodity: 'Imported rice (long-grain)', price: '₦2,246 per kg' },
   { commodity: 'White maize', price: '₦816 per kg' },
   { commodity: 'Garri (white)', price: '₦813 per kg' },
   { commodity: 'Garri (yellow)', price: '₦865 per kg' },
@@ -457,7 +457,8 @@ export const NATIONAL_AVERAGES: { commodity: string; price: string }[] = [
   { commodity: 'Yam tuber', price: '₦2,347 per kg' },
 ];
 
-/** Africa in general — crowd-sourced prices, treat as a guide. */
+/** Africa in general — crowd-sourced prices (Numbeo, CityCost) plus
+ *  official KNBS/WRSC figures; treat as a guide. */
 export type AfricaPrice = {
   country: string;
   city: string;
@@ -473,9 +474,9 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Kenya',
     city: 'Nairobi',
     commodity: 'White rice',
-    price: 'KSh 251',
+    price: 'KSh 224',
     unit: 'per kg',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     source: 'Numbeo',
   },
   {
@@ -516,11 +517,38 @@ export const AFRICA_PRICES: AfricaPrice[] = [
   },
   {
     country: 'Kenya',
-    city: 'Nairobi',
+    city: 'National average',
     commodity: 'Tomatoes',
-    price: 'KSh 149',
+    price: 'KSh 111',
     unit: 'per kg',
     date: 'Nov 2026',
+    source: 'KNBS CPI report',
+  },
+  {
+    country: 'Kenya',
+    city: 'National average',
+    commodity: 'Beans',
+    price: 'KSh 190',
+    unit: 'per kg',
+    date: 'Nov 2026',
+    source: 'KNBS CPI report',
+  },
+  {
+    country: 'Kenya',
+    city: 'National average',
+    commodity: 'Maize flour',
+    price: 'KSh 82',
+    unit: 'per kg (loose)',
+    date: 'Nov 2026',
+    source: 'KNBS CPI report',
+  },
+  {
+    country: 'Kenya',
+    city: 'Nairobi',
+    commodity: 'Tomatoes',
+    price: 'KSh 131',
+    unit: 'per kg',
+    date: 'Dec 2026',
     source: 'Numbeo',
   },
   {
