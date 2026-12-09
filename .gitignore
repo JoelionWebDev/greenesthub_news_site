@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated blog index (rebuilt by prebuild on every build)
+public/blog-posts.json
