@@ -62,7 +62,7 @@ const TOOLS = [
 
 export default function Home() {
   const posts = getAllPosts();
-  const latest = posts.slice(0, 5);
+  const latest = posts.slice(0, 15);
   const farming = CATEGORIES.filter((c) => c.group === 'farming');
   const animals = CATEGORIES.filter((c) => c.group === 'animals');
 
@@ -102,7 +102,7 @@ export default function Home() {
       <section className="section wrap" id="latest" aria-labelledby="latest-heading">
         <div className="section-head">
           <h2 id="latest-heading">Newest blogs 📖</h2>
-          <p>The latest 5 articles — fresh from the farm, the forest and the market.</p>
+          <p>The latest 15 articles — fresh from the farm, the forest and the market.</p>
         </div>
         {latest.length === 0 ? (
           <p className="empty-state">No stories yet — check back soon!</p>
