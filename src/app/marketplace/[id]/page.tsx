@@ -1,14 +1,26 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getListingById, getListingsNearState } from "@/lib/marketplace/listings";
+import { DEMO_LISTINGS } from "@/lib/marketplace/demo-data";
 import { isConfigured } from "@/lib/marketplace/supabase";
 import { isPaystackConfigured } from "@/lib/marketplace/paystack";
 import { formatNaira, whatsappDigits } from "@/lib/marketplace/format";
 import { produceCategoryName } from "@/lib/marketplace/types";
 import { SITE_URL } from "@/lib/site";
 import ListingCard from "@/components/marketplace/ListingCard";
+
+// Cache Components: dynamicParams does not exist here. ensureStatic
+// requires the complete route to be produced at prerender time, so a
+// listing page costs zero function invocations per view. A listing id
+// that was not prerendered (e.g. a real farmer listing added after
+// Supabase is connected) generates once on first request and is then
+// cached.
+export const ensureStatic = 'navigation';
+
+export async function generateStaticParams() {
+  return DEMO_LISTINGS.map((l) => ({ id: l.id }));
+}
 
 export async function generateMetadata({
   params,
@@ -49,7 +61,6 @@ export default async function ListingDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  await connection();
   const listing = await getListingById(id);
   if (!listing) notFound();
 
