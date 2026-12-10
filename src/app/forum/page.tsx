@@ -1,13 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import {
   FORUM_CATEGORIES,
   getCommentCounts,
   getPublishedTopics,
-  isForumCategory,
 } from "@/lib/forum";
 import { SITE_URL } from "@/lib/site";
+import ForumListClient from "./ForumListClient";
 
 export const metadata: Metadata = {
   title: "Farmers Forum",
@@ -34,38 +33,21 @@ const CATEGORY_EMOJI: Record<string, string> = {
   General: "💬",
 };
 
-function pageHref(params: { category?: string; q?: string }) {
-  const query = new URLSearchParams();
-  if (params.category) query.set("category", params.category);
-  if (params.q) query.set("q", params.q);
-  const s = query.toString();
-  return s ? `/forum?${s}` : "/forum";
-}
-
-export default async function ForumPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; q?: string }>;
-}) {
-  const params = await searchParams;
-  // Filters come from the URL, so this page renders per request.
-  await connection();
-  const category = isForumCategory(params.category ?? "") ? params.category : "";
-  const q = (params.q ?? "").trim();
-
+// Static list page: the full published-topic list is rendered at build
+// time and filtered/searched in the browser (ForumListClient), so the
+// page costs zero function invocations per view. The old per-request
+// render (searchParams + connection()) was a source of Netlify
+// function burn. Filtered variants share this one canonical; the
+// category chips and search still land on the right view from a
+// shared link, after hydration.
+export default async function ForumPage() {
   const topics = await getPublishedTopics();
   const counts = await getCommentCounts();
-  const categoryCounts: Record<string, number> = {};
-  for (const t of topics) categoryCounts[t.category] = (categoryCounts[t.category] ?? 0) + 1;
-
-  const filtered = topics.filter((t) => {
-    if (category && t.category !== category) return false;
-    if (q) {
-      const hay = `${t.title} ${t.body} ${t.author} ${t.location}`.toLowerCase();
-      if (!hay.includes(q.toLowerCase())) return false;
-    }
-    return true;
-  });
+  const categories = FORUM_CATEGORIES.map((c) => ({
+    name: c,
+    emoji: CATEGORY_EMOJI[c] ?? "💬",
+    count: topics.filter((t) => t.category === c).length,
+  }));
 
   return (
     <div className="wrap">
@@ -84,102 +66,7 @@ export default async function ForumPage({
       </header>
 
       <section className="section" aria-label="Browse forum topics">
-        <form
-          className="market-filters"
-          method="get"
-          action="/forum"
-          role="search"
-          aria-label="Search forum topics"
-        >
-          <input
-            type="search"
-            name="q"
-            defaultValue={q}
-            placeholder="Search cassava, layers, armyworm…"
-            aria-label="Search forum topics"
-            className="market-search"
-          />
-          {category && <input type="hidden" name="category" value={category} />}
-          <button type="submit" className="btn btn-primary">
-            Search
-          </button>
-        </form>
-
-        <div className="blog-filters" role="navigation" aria-label="Filter topics by category">
-          <Link href={pageHref({ q })} className={`filter-chip${!category ? " active" : ""}`}>
-            All topics ({topics.length})
-          </Link>
-          {FORUM_CATEGORIES.map((c) => (
-            <Link
-              key={c}
-              href={pageHref({ category: c, q })}
-              className={`filter-chip${category === c ? " active" : ""}`}
-            >
-              {CATEGORY_EMOJI[c] ?? "💬"} {c} ({categoryCounts[c] ?? 0})
-            </Link>
-          ))}
-        </div>
-
-        <p className="market-count">
-          {filtered.length} {filtered.length === 1 ? "topic" : "topics"}
-          {category ? ` in ${category}` : ""}
-          {q ? ` matching “${q}”` : ""}
-        </p>
-
-        {filtered.length === 0 ? (
-          <p className="empty-state">
-            No topics here yet.{" "}
-            {category || q ? (
-              <>
-                Try another category or search — or{" "}
-                <Link href="/forum" className="category-card-link">
-                  see all topics
-                </Link>
-                .
-              </>
-            ) : (
-              <>
-                Be the first to ask —{" "}
-                <Link href="/forum/new" className="category-card-link">
-                  start a topic
-                </Link>
-                .
-              </>
-            )}
-          </p>
-        ) : (
-          <div className="forum-list">
-            {filtered.map((t) => {
-              const n = counts[t.slug] ?? 0;
-              return (
-                <article key={t.slug} className="forum-card">
-                  <div className="forum-card-main">
-                    <p className="forum-card-category">
-                      {CATEGORY_EMOJI[t.category] ?? "💬"} {t.category}
-                    </p>
-                    <h2 className="forum-card-title">
-                      <Link href={`/forum/${t.slug}`}>{t.title}</Link>
-                    </h2>
-                    <p className="forum-card-excerpt">
-                      {t.body.length > 180 ? `${t.body.slice(0, 180).trim()}…` : t.body}
-                    </p>
-                    <p className="post-card-meta">
-                      👤 {t.author} · 📍 {t.location} · {t.date}
-                    </p>
-                  </div>
-                  <div className="forum-card-side">
-                    <span className="forum-replies" aria-label={`${n} replies`}>
-                      💬 {n} {n === 1 ? "reply" : "replies"}
-                    </span>
-                    <Link href={`/forum/${t.slug}`} className="btn btn-secondary">
-                      Join the talk →
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+        <ForumListClient topics={topics} counts={counts} categories={categories} />
 
         <p className="section-more">
           Topics and replies appear immediately once you post them — please
