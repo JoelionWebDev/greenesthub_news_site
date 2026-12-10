@@ -7,6 +7,12 @@ import { getCategoryName } from "@/lib/categories";
 import { SITE_URL } from "@/lib/site";
 import PostCard from "@/components/PostCard";
 
+// Cache Components: dynamicParams does not exist here. ensureStatic
+// requires the complete route to be produced at prerender time, so a
+// post page costs zero function invocations per view. A slug that was
+// not prerendered generates once on first request and is then cached.
+export const ensureStatic = 'navigation';
+
 export async function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
