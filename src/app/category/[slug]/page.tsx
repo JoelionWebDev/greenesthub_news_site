@@ -6,6 +6,11 @@ import { getPostsByCategory } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 import PostCard from "@/components/PostCard";
 
+// Cache Components: dynamicParams does not exist here. ensureStatic
+// requires the complete route to be produced at prerender time, so a
+// category page costs zero function invocations per view.
+export const ensureStatic = 'navigation';
+
 export async function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
 }
