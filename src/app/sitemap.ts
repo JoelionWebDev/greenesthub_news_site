@@ -3,7 +3,14 @@ import { CATEGORIES } from "@/lib/categories";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Build-time date: the sitemap is cached, so every entry shares the
+// date of the build instead of calling new Date() per request (which
+// would force the sitemap to render per request and burn a function
+// invocation on every fetch).
+const BUILD_DATE = new Date();
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  "use cache";
   const posts = getAllPosts();
   const staticPages = [
     '/about',
@@ -29,19 +36,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      lastModified: BUILD_DATE,
       changeFrequency: "daily",
       priority: 1,
     },
     ...staticPages.map((page) => ({
       url: `${SITE_URL}${page}`,
-      lastModified: new Date(),
+      lastModified: BUILD_DATE,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     ...CATEGORIES.map((c) => ({
       url: `${SITE_URL}/category/${c.slug}`,
-      lastModified: new Date(),
+      lastModified: BUILD_DATE,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
