@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getPublishedTopics, getTopic, getTopicComments } from "@/lib/forum";
-import { getCurrentProfile } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
-import CommentForm from "./CommentForm";
-import DeleteButton from "../DeleteButton";
-import { deleteReplyAction, deleteTopicAction } from "../actions";
+import TopicAuth from "./TopicAuth";
+
+// Cache Components: dynamicParams does not exist here. ensureStatic
+// requires the complete route to be produced at prerender time, so a
+// topic page costs zero function invocations per view. A slug that was
+// not prerendered generates once on first request and is then cached.
+// Auth-dependent parts (delete buttons, the real comment form) are
+// decided in the browser by TopicAuth, so the static page stays
+// correct for guests and signed-in farmers alike.
+export const ensureStatic = 'navigation';
 
 export async function generateStaticParams() {
   const topics = await getPublishedTopics();
@@ -42,16 +47,10 @@ export default async function ForumTopicPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  // Topics and replies change as farmers post — render per request.
-  await connection();
   const { slug } = await params;
   const topic = await getTopic(slug);
   if (!topic || topic.status !== "published") notFound();
   const comments = await getTopicComments(slug);
-  const current = await getCurrentProfile();
-  const userId = current?.user.id ?? null;
-  const isAdmin = current?.profile.is_admin ?? false;
-  const canDeleteTopic = isAdmin || (userId !== null && topic.authorId === userId);
 
   return (
     <div className="wrap">
@@ -70,56 +69,9 @@ export default async function ForumTopicPage({
           className="article-body"
           dangerouslySetInnerHTML={{ __html: topic.contentHtml }}
         />
-        {canDeleteTopic && (
-          <p>
-            <DeleteButton
-              label="🗑️ Delete this topic"
-              onDelete={deleteTopicAction.bind(null, topic.slug)}
-            />
-          </p>
-        )}
       </article>
 
-      <section className="section" aria-labelledby="replies-heading">
-        <h2 id="replies-heading">
-          💬 {comments.length} {comments.length === 1 ? "reply" : "replies"} from farmers
-        </h2>
-
-        {comments.length === 0 ? (
-          <p className="empty-state">
-            No replies yet — be the first to share your opinion below.
-          </p>
-        ) : (
-          <ol className="forum-comments">
-            {comments.map((c) => {
-              const canDeleteReply =
-                isAdmin || (userId !== null && c.authorId === userId);
-              return (
-                <li key={c.id} className="forum-comment">
-                  <p className="forum-comment-meta">
-                    <strong>👤 {c.author}</strong> · 📍 {c.location} · {c.date}
-                    {canDeleteReply && (
-                      <>
-                        {" · "}
-                        <DeleteButton
-                          label="Delete"
-                          onDelete={deleteReplyAction.bind(null, c.id, topic.slug)}
-                        />
-                      </>
-                    )}
-                  </p>
-                  <div
-                    className="forum-comment-body"
-                    dangerouslySetInnerHTML={{ __html: c.contentHtml }}
-                  />
-                </li>
-              );
-            })}
-          </ol>
-        )}
-
-        <CommentForm topicSlug={topic.slug} isSignedIn={userId !== null} />
-      </section>
+      <TopicAuth topicSlug={topic.slug} topicAuthorId={topic.authorId} comments={comments} />
 
       <p className="section-more">
         <Link href="/forum" className="btn btn-secondary">
