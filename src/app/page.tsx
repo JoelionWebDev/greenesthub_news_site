@@ -248,3 +248,6 @@ export default function Home() {
     </>
   );
 }
+
+// Static lock (Cache Components): this route must stay fully static.
+export const ensureStatic = 'navigation';
