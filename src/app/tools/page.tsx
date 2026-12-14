@@ -86,3 +86,6 @@ export default function ToolsPage() {
     </div>
   );
 }
+
+// Static lock (Cache Components): this route must stay fully static.
+export const ensureStatic = 'navigation';
