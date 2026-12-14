@@ -4,7 +4,7 @@
  *
  * RULES (read before editing):
  * - Every price comes from a published survey or report. Never invent one.
- * - PRICES VERIFIED 7 December 2026: every row below was checked line
+ * - PRICES VERIFIED 14 December 2026: every row below was checked line
  *   by line against its cited source. Any price that cannot be re-confirmed
  *   against a published source must be REMOVED, not carried forward.
  * - WFP rows are averages across the Borno markets in that month's WFP
@@ -21,7 +21,7 @@
  * - When updating, change MARKET_PRICES_UPDATED to the new date.
  */
 
-export const MARKET_PRICES_UPDATED = '7 December 2026';
+export const MARKET_PRICES_UPDATED = '14 December 2026';
 
 export type RegionPrice = {
   /** e.g. "Lagos (South-West)" */
@@ -66,9 +66,17 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       {
         region: 'Lagos (South-West)',
         market: 'Lagos markets',
-        price: '₦68,875',
+        price: '₦74,111',
         unit: 'per 50kg bag (imported long-grain, state average)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
+        source: 'Lagos State Ministry of Agriculture tracker',
+      },
+      {
+        region: 'Lagos (South-West)',
+        market: 'Lagos markets',
+        price: '₦59,833',
+        unit: 'per 50kg bag (Nigerian-milled, state average)',
+        date: 'Dec 2026',
         source: 'Lagos State Ministry of Agriculture tracker',
       },
       {
@@ -90,10 +98,10 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       {
         region: 'Abuja (North-Central)',
         market: 'Abuja markets',
-        price: '₦85,000 – ₦90,000',
-        unit: 'per 50kg bag',
-        date: 'Oct 2026',
-        source: 'BusinessDay market survey',
+        price: '₦80,000 – ₦100,000',
+        unit: 'per 50kg bag (imported)',
+        date: 'Dec 2026',
+        source: 'Daily Trust market survey',
       },
       {
         region: 'Kano (North-West)',
@@ -105,10 +113,10 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       },
       {
         region: 'Katsina (North-West)',
-        market: 'Katsina central market',
-        price: '₦110,000 – ₦120,000',
-        unit: 'per 100kg bag (locally milled)',
-        date: 'Nov 2026',
+        market: 'Katsina markets',
+        price: '₦71,000 – ₦74,000',
+        unit: 'per 50kg bag (locally milled)',
+        date: 'Dec 2026',
         source: 'Daily Trust market survey',
       },
       {
@@ -321,11 +329,11 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
     regions: [
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo',
-        price: '₦2,500 – ₦4,000',
+        market: 'Mushin',
+        price: '₦3,000',
         unit: 'per tuber (medium)',
-        date: 'Oct 2026',
-        source: 'BusinessDay market survey',
+        date: 'Dec 2026',
+        source: 'Lagos State Ministry of Agriculture tracker',
       },
       {
         region: 'Borno (North-East)',
@@ -360,9 +368,9 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       {
         region: 'Lagos (South-West)',
         market: 'Lagos markets',
-        price: '₦1,000',
-        unit: 'per kg',
-        date: 'Nov 2026',
+        price: '₦1,538',
+        unit: 'per kg (state average, excl. Fresh Food Hub outlier)',
+        date: 'Dec 2026',
         source: 'Lagos State Ministry of Agriculture tracker',
       },
       {
@@ -483,9 +491,9 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Accra',
     commodity: 'White rice',
-    price: '₵37',
+    price: '₵33',
     unit: 'per kg',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     source: 'Numbeo',
   },
   {
@@ -494,7 +502,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     commodity: 'White rice',
     price: '₵20',
     unit: 'per kg',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     source: 'CityCost',
   },
   {
@@ -555,18 +563,18 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Accra',
     commodity: 'Tomatoes',
-    price: '₵42',
+    price: '₵34',
     unit: 'per kg',
-    date: 'Nov 2026',
-    source: 'CityCost',
+    date: 'Dec 2026',
+    source: 'Numbeo',
   },
   {
     country: 'Ghana',
     city: 'Kumasi',
     commodity: 'Tomatoes',
-    price: '₵25',
+    price: '₵24',
     unit: 'per kg',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     source: 'CityCost',
   },
 ];
