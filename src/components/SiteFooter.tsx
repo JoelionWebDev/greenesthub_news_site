@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import FooterStats from './FooterStats';
 
 const FOOTER_LINKS = [
   { href: '/', label: 'Home' },
@@ -20,6 +21,7 @@ const FOOTER_LINKS = [
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
+      <FooterStats />
       <div className="wrap footer-inner">
         <div>
           <p className="footer-logo">🌿 Greennest Hub</p>
