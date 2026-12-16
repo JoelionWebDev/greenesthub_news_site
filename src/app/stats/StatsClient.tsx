@@ -1,110 +1,171 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { STATS_RANGES, type SiteStats, type StatsRange } from '@/lib/stats';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  STATS_RANGES,
+  getPageViewRange,
+  getPageViewSummary,
+  visitorStatsConfigured,
+  type PageViewRange,
+  type PageViewSummary,
+  type StatsRange,
+} from "@/lib/stats";
 
-/**
- * Visit statistics, rendered from a build-time snapshot. The range
- * tabs are client-side state: while tracking is not switched on they
- * only change the label (every range shows the same empty state —
- * there is no data for any period yet). Once tracking is live the
- * snapshot covers the last 24 hours as of the last site build; other
- * ranges say so plainly instead of inventing numbers.
- */
-export default function StatsClient({ stats }: { stats: SiteStats }) {
-  const [range, setRange] = useState<StatsRange>('24h');
-  const label = STATS_RANGES.find((r) => r.slug === range)?.label ?? 'Last 24 hours';
+type LoadState<T> =
+  | { status: "loading" }
+  | { status: "ready"; data: T }
+  | { status: "unavailable" };
+
+const initialState = <T,>(): LoadState<T> =>
+  visitorStatsConfigured ? { status: "loading" } : { status: "unavailable" };
+
+export default function StatsClient() {
+  const [range, setRange] = useState<StatsRange>("today");
+  const [summary, setSummary] = useState<LoadState<PageViewSummary>>(initialState);
+  const [rangeData, setRangeData] = useState<LoadState<PageViewRange>>(initialState);
+  const label = STATS_RANGES.find((r) => r.slug === range)?.label ?? "Today";
+
+  useEffect(() => {
+    if (!visitorStatsConfigured) return;
+    let cancelled = false;
+    getPageViewSummary()
+      .then((data) => {
+        if (!cancelled) setSummary({ status: "ready", data });
+      })
+      .catch(() => {
+        if (!cancelled) setSummary({ status: "unavailable" });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!visitorStatsConfigured) return;
+    let cancelled = false;
+    getPageViewRange(range)
+      .then((data) => {
+        if (!cancelled) setRangeData({ status: "ready", data });
+      })
+      .catch(() => {
+        if (!cancelled) setRangeData({ status: "unavailable" });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [range]);
+
+  if (!visitorStatsConfigured || summary.status === "unavailable") {
+    return (
+      <div className="stats-empty" aria-live="polite">
+        <p>
+          <strong>Page-view counting has not started yet.</strong>
+        </p>
+        <p>
+          No numbers are shown because the statistics counter is not
+          connected yet — Greennest Hub does not invent traffic figures.
+          Counting will start from the first real page view after Supabase
+          is connected, and this page will then show today, the last 7
+          days, the last 30 days, the total and the most-read pages.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <>
-      <div className="blog-filters" role="navigation" aria-label="Filter visits by period">
+      {summary.status === "ready" ? (
+        <dl className="stats-cards" aria-label="Page-view summary">
+          <div>
+            <dt>Page views today</dt>
+            <dd>{summary.data.today.toLocaleString()}</dd>
+          </div>
+          <div>
+            <dt>Last 7 days</dt>
+            <dd>{summary.data.last7Days.toLocaleString()}</dd>
+          </div>
+          <div>
+            <dt>Last 30 days</dt>
+            <dd>{summary.data.last30Days.toLocaleString()}</dd>
+          </div>
+          <div>
+            <dt>Total page views</dt>
+            <dd>{summary.data.total.toLocaleString()}</dd>
+          </div>
+        </dl>
+      ) : (
+        <p className="stats-empty" aria-live="polite">
+          Loading real page-view counts…
+        </p>
+      )}
+
+      {summary.status === "ready" && (
+        <p className="market-count">
+          {summary.data.countingSince
+            ? `Counting since ${summary.data.countingSince} — page views before that day were never recorded.`
+            : "Counting is connected. The first recorded page view will start the history."}{" "}
+          “Today” uses Nigeria time (Africa/Lagos).
+        </p>
+      )}
+
+      <div className="blog-filters" role="navigation" aria-label="Filter page views by period">
         {STATS_RANGES.map((r) => (
           <button
             key={r.slug}
             type="button"
             onClick={() => setRange(r.slug)}
-            className={`filter-chip${range === r.slug ? ' active' : ''}`}
+            className={`filter-chip${range === r.slug ? " active" : ""}`}
+            aria-pressed={range === r.slug}
           >
             {r.label}
           </button>
         ))}
       </div>
 
-      {!stats || !stats.configured ? (
-        <div className="stats-empty">
-          <p className="stats-total">
-            <strong>0</strong> visits
-          </p>
-          <p>
-            <strong>Tracking has not started yet — no visit data exists.</strong>{' '}
-            Visit counting begins only once Supabase is connected and the{' '}
-            <code>page_visits</code> table from <code>supabase/schema.sql</code>{' '}
-            has been run (see <code>supabase/README.md</code>). There is no
-            old visit data anywhere to show, so these numbers are real zeros,
-            not estimates — and they will start counting from the day
-            tracking is switched on.
-          </p>
-          <p>
-            Once tracking is live, this page will show the total visits and
-            the most visited pages for each period above.
-          </p>
-        </div>
-      ) : range !== '24h' ? (
-        <div className="stats-empty">
-          <p className="stats-total">
-            <strong>{stats.total.toLocaleString()}</strong> visits · Last 24 hours
-          </p>
-          <p>
-            This is a static snapshot taken when the site was last built — it
-            covers the last 24 hours only. The {label.toLowerCase()} view is
-            not available in this snapshot yet.
-          </p>
-        </div>
+      {rangeData.status === "loading" ||
+      (rangeData.status === "ready" && rangeData.data.range !== range) ? (
+        <p className="empty-state" aria-live="polite">
+          Loading {label.toLowerCase()}…
+        </p>
+      ) : rangeData.status === "unavailable" ? (
+        <p className="empty-state" aria-live="polite">
+          These statistics could not be loaded right now. No estimated
+          numbers are shown.
+        </p>
       ) : (
         <>
           <p className="stats-total">
-            <strong>{stats.total.toLocaleString()}</strong>{' '}
-            {stats.total === 1 ? 'visit' : 'visits'} · {label}
+            <strong>{rangeData.data.total.toLocaleString()}</strong>{" "}
+            {rangeData.data.total === 1 ? "page view" : "page views"} · {label}
           </p>
-          {stats.countingSince ? (
-            <p className="market-count">
-              Counting since {stats.countingSince} — the day visit tracking was
-              switched on. Visits before that day were never recorded.
-            </p>
-          ) : (
-            <p className="market-count">
-              No visits recorded yet in this period.
-            </p>
-          )}
 
-          {stats.pages.length === 0 ? (
+          {rangeData.data.pages.length === 0 ? (
             <p className="empty-state">
-              No page views recorded in this period yet. Come back after
-              people have visited the site.
+              No page views recorded in this period yet.
             </p>
           ) : (
             <table className="stats-table">
               <thead>
                 <tr>
-                  <th>Page</th>
-                  <th>Visits</th>
+                  <th>Most-read page</th>
+                  <th>Page views</th>
                   <th>Share</th>
                 </tr>
               </thead>
               <tbody>
-                {stats.pages.map((p) => (
-                  <tr key={p.path}>
+                {rangeData.data.pages.map((page) => (
+                  <tr key={page.path}>
                     <td>
-                      <Link href={p.path} className="category-card-link">
-                        {p.path}
+                      <Link href={page.path} className="category-card-link">
+                        {page.path}
                       </Link>
                     </td>
-                    <td>{p.visits.toLocaleString()}</td>
+                    <td>{page.views.toLocaleString()}</td>
                     <td>
-                      {stats.total > 0
-                        ? `${Math.round((p.visits / stats.total) * 100)}%`
-                        : '—'}
+                      {rangeData.data.total > 0
+                        ? `${Math.round((page.views / rangeData.data.total) * 100)}%`
+                        : "—"}
                     </td>
                   </tr>
                 ))}
