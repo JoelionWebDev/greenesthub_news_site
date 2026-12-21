@@ -4,7 +4,7 @@
  *
  * RULES (read before editing):
  * - Every price comes from a published survey or report. Never invent one.
- * - PRICES VERIFIED 14 December 2026: every row below was checked line
+ * - PRICES VERIFIED 21 December 2026: every row below was checked line
  *   by line against its cited source. Any price that cannot be re-confirmed
  *   against a published source must be REMOVED, not carried forward.
  * - WFP rows are averages across the Borno markets in that month's WFP
@@ -21,7 +21,7 @@
  * - When updating, change MARKET_PRICES_UPDATED to the new date.
  */
 
-export const MARKET_PRICES_UPDATED = '14 December 2026';
+export const MARKET_PRICES_UPDATED = '21 December 2026';
 
 export type RegionPrice = {
   /** e.g. "Lagos (South-West)" */
@@ -49,18 +49,18 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
     regions: [
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦54,000 – ₦65,000',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦75,000',
         unit: 'per 50kg bag (Royal Stallion short-grain)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦84,000 – ₦95,000',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦105,000',
         unit: 'per 50kg bag (Mama’s Pride long-grain)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
@@ -81,19 +81,19 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       },
       {
         region: 'Enugu (South-East)',
-        market: 'Ogbete',
-        price: '₦85,000 – ₦90,000',
-        unit: 'per 50kg bag',
-        date: 'Oct 2026',
-        source: 'BusinessDay market survey',
+        market: 'Enugu markets',
+        price: '₦80,000',
+        unit: 'per 50kg bag (local)',
+        date: 'Dec 2026',
+        source: 'Vanguard market survey',
       },
       {
-        region: 'Port Harcourt (South-South)',
-        market: 'Mile 3',
-        price: '₦85,000 – ₦90,000',
-        unit: 'per 50kg bag',
-        date: 'Oct 2026',
-        source: 'BusinessDay market survey',
+        region: 'Enugu (South-East)',
+        market: 'Enugu markets',
+        price: '₦95,000',
+        unit: 'per 50kg bag (foreign)',
+        date: 'Dec 2026',
+        source: 'Vanguard market survey',
       },
       {
         region: 'Abuja (North-Central)',
@@ -105,11 +105,11 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       },
       {
         region: 'Kano (North-West)',
-        market: 'Kano markets',
-        price: '₦85,000 – ₦90,000',
-        unit: 'per 50kg bag',
-        date: 'Oct 2026',
-        source: 'BusinessDay market survey',
+        market: 'Dawanau',
+        price: '₦104,000 – ₦108,000',
+        unit: 'per 100kg bag (local milled)',
+        date: 'Nov 2026',
+        source: 'Daily Trust market survey',
       },
       {
         region: 'Katsina (North-West)',
@@ -151,10 +151,10 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
     regions: [
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦50,000 – ₦60,000',
-        unit: 'per 50kg bag',
-        date: 'Nov 2026',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦60,000',
+        unit: 'per 50kg bag (yellow and white)',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
@@ -213,18 +213,18 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
     regions: [
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦24,000 – ₦30,000',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦35,000',
         unit: 'per 50kg bag (white)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦21,000 – ₦26,000',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦25,000',
         unit: 'per 50kg bag (yellow)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
@@ -351,18 +351,18 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
     regions: [
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦40,000 – ₦70,000',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦40,000',
         unit: 'per big basket (round)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
         region: 'Lagos (South-West)',
-        market: 'Mile 12, Daleko, Mushin, Oyingbo, Ile-Epo',
-        price: '₦35,000 – ₦42,000',
+        market: 'Mile 12, Daleko, Mushin, Oyingbo',
+        price: '₦32,000',
         unit: 'per big basket (oval)',
-        date: 'Nov 2026',
+        date: 'Dec 2026',
         source: 'Nairametrics market survey',
       },
       {
@@ -482,7 +482,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Kenya',
     city: 'Nairobi',
     commodity: 'White rice',
-    price: 'KSh 224',
+    price: 'KSh 206',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'Numbeo',
@@ -491,7 +491,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Accra',
     commodity: 'White rice',
-    price: '₵33',
+    price: '₵32',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'Numbeo',
@@ -500,7 +500,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Kumasi',
     commodity: 'White rice',
-    price: '₵20',
+    price: '₵24',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'CityCost',
@@ -509,18 +509,18 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Kenya',
     city: 'National average',
     commodity: 'Maize (white)',
-    price: 'KSh 4,719',
+    price: 'KSh 4,710',
     unit: 'per 90kg sack',
-    date: '23 Nov 2026',
+    date: '14 Dec 2026',
     source: 'WRSC weekly market analysis',
   },
   {
     country: 'Kenya',
     city: 'National average',
     commodity: 'Beans (Rosecoco)',
-    price: 'KSh 13,928',
+    price: 'KSh 16,545',
     unit: 'per 90kg sack',
-    date: '23 Nov 2026',
+    date: '14 Dec 2026',
     source: 'WRSC weekly market analysis',
   },
   {
@@ -563,7 +563,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Accra',
     commodity: 'Tomatoes',
-    price: '₵34',
+    price: '₵37',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'Numbeo',
@@ -572,7 +572,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Kumasi',
     commodity: 'Tomatoes',
-    price: '₵24',
+    price: '₵31',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'CityCost',
