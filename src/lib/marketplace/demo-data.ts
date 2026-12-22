@@ -24,12 +24,11 @@ import type { ProduceListing } from "./types";
  *
  * Demo "farmers" are SAMPLES, not real sellers: farmer_name is always
  * "Sample farmer", every listing carries is_demo: true, and the cards and
- * detail pages show a DEMO badge. The WhatsApp number is the developer's
- * public contact number already published in the site footer — demo
- * enquiries go to the developer, never to an invented person.
+ * detail pages show a DEMO badge. Demo listings carry NO WhatsApp number:
+ * they are samples, not real sellers, so nobody should be called about them.
  */
 
-const DEMO_WHATSAPP = "2348167099131";
+const DEMO_WHATSAPP = "";
 
 export const DEMO_LISTINGS: ProduceListing[] = [
   {
