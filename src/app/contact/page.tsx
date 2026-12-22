@@ -24,20 +24,11 @@ export default function ContactPage() {
             <strong>info@joetech360.ng</strong>
           </p>
           <p>(That is the email for the team behind Greennest Hub.)</p>
-          <h2>Chat with the developer on WhatsApp</h2>
+          <h2>Reach the team</h2>
           <p>
-            The fastest way to reach the developer, Igono Joel, is on WhatsApp —{' '}
-            <strong>08167099131</strong>.
-          </p>
-          <p>
-            <Link
-              className="btn btn-primary"
-              href="https://wa.me/2348167099131?text=Hello%20Joel%2C%20I%20have%20a%20question%20about%20Greennest%20Hub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Chat on WhatsApp →
-            </Link>
+            For anything about Greennest Hub, email us at the address above and we will
+            reply. Please note we do not sell produce, animals or clothing, and we cannot
+            take orders by phone.
           </p>
           <h2>Have a farming question?</h2>
           <p>
