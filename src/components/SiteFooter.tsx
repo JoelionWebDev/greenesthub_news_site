@@ -30,15 +30,7 @@ export default function SiteFooter() {
           </p>
           <p className="footer-tag">Founded by Igono Joel — Built by Joetech360.</p>
           <p className="footer-tag">
-            Chat with the developer on{' '}
-            <a
-              href="https://wa.me/2348167099131?text=Hello%20Joel%2C%20I%20have%20a%20question%20about%20Greennest%20Hub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp — 08167099131
-            </a>
-            .
+            Contact: <a href="mailto:info@joetech360.ng">info@joetech360.ng</a>
           </p>
         </div>
         <nav className="footer-nav" aria-label="Footer">
