@@ -21,13 +21,13 @@
 --    'Royal Stallion Rice — 50kg bag',
 --    'Clean short-grain rice, well dried and stone-free. Sold per 50kg bag.',
 --    'grains', 4800000, '50kg bag', 40,
---    'Lagos', 'Mile 12', 'Sample farmer', '2348167099131',
+--    'Lagos', 'Mile 12', 'Sample farmer', null,
 --    '/images/market-grains.jpg'),
 --   ('PASTE-FARMER-USER-ID-HERE',
 --    'Yam Tubers — medium',
 --    'Fresh yam tubers from Benue, good for pounded yam and porridge. Sold per tuber.',
 --    'tubers', 300000, 'tuber', 100,
---    'Benue', 'Makurdi', 'Sample farmer', '2348167099131',
+--    'Benue', 'Makurdi', 'Sample farmer', null,
 --    '/images/market-yam-tomatoes.jpg');
 --
 -- Check the rows landed:
