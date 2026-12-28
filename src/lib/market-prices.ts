@@ -4,7 +4,7 @@
  *
  * RULES (read before editing):
  * - Every price comes from a published survey or report. Never invent one.
- * - PRICES VERIFIED 21 December 2026: every row below was checked line
+ * - PRICES VERIFIED 28 December 2026: every row below was checked line
  *   by line against its cited source. Any price that cannot be re-confirmed
  *   against a published source must be REMOVED, not carried forward.
  * - WFP rows are averages across the Borno markets in that month's WFP
@@ -21,7 +21,7 @@
  * - When updating, change MARKET_PRICES_UPDATED to the new date.
  */
 
-export const MARKET_PRICES_UPDATED = '21 December 2026';
+export const MARKET_PRICES_UPDATED = '28 December 2026';
 
 export type RegionPrice = {
   /** e.g. "Lagos (South-West)" */
@@ -97,11 +97,27 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
       },
       {
         region: 'Abuja (North-Central)',
-        market: 'Abuja markets',
-        price: '₦80,000 – ₦100,000',
-        unit: 'per 50kg bag (imported)',
+        market: 'Dei-Dei',
+        price: '₦87,000 – ₦90,000',
+        unit: 'per 50kg bag (foreign)',
+        date: '23 Dec 2026',
+        source: 'ICIR market survey',
+      },
+      {
+        region: 'Sokoto (North-West)',
+        market: 'Old Market',
+        price: '₦115,000 – ₦120,000',
+        unit: 'per 50kg bag (Thailand long-grain)',
         date: 'Dec 2026',
-        source: 'Daily Trust market survey',
+        source: 'Punch market survey',
+      },
+      {
+        region: 'Bayelsa (South-South)',
+        market: 'Swali Market, Yenagoa',
+        price: '₦80,000 – ₦88,000',
+        unit: 'per 50kg bag (by brand)',
+        date: 'Dec 2026',
+        source: 'Punch market survey',
       },
       {
         region: 'Kano (North-West)',
@@ -336,6 +352,14 @@ export const COMMODITY_PRICES: CommodityPrices[] = [
         source: 'Lagos State Ministry of Agriculture tracker',
       },
       {
+        region: 'Bayelsa (South-South)',
+        market: 'Swali Market, Yenagoa',
+        price: '₦4,000 – ₦5,000',
+        unit: 'per tuber (medium)',
+        date: 'Dec 2026',
+        source: 'Punch market survey',
+      },
+      {
         region: 'Borno (North-East)',
         market: 'Borno markets',
         price: '₦1,102',
@@ -482,7 +506,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Kenya',
     city: 'Nairobi',
     commodity: 'White rice',
-    price: 'KSh 206',
+    price: 'KSh 208',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'Numbeo',
@@ -491,7 +515,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Accra',
     commodity: 'White rice',
-    price: '₵32',
+    price: '₵31',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'Numbeo',
@@ -500,7 +524,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Kumasi',
     commodity: 'White rice',
-    price: '₵24',
+    price: '₵25',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'CityCost',
@@ -554,7 +578,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Kenya',
     city: 'Nairobi',
     commodity: 'Tomatoes',
-    price: 'KSh 131',
+    price: 'KSh 134',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'Numbeo',
@@ -572,7 +596,7 @@ export const AFRICA_PRICES: AfricaPrice[] = [
     country: 'Ghana',
     city: 'Kumasi',
     commodity: 'Tomatoes',
-    price: '₵31',
+    price: '₵30',
     unit: 'per kg',
     date: 'Dec 2026',
     source: 'CityCost',
