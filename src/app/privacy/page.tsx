@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <div className="wrap">
       <article className="article">
         <h1>Privacy Policy</h1>
-        <p className="article-meta">Last updated: 18 November 2026</p>
+        <p className="article-meta">Last updated: 1 January 2027</p>
         <div className="article-body">
           <p>
             Greennest Hub (greennesthub.com.ng) is an agricultural platform for Nigeria and
@@ -24,10 +24,13 @@ export default function PrivacyPage() {
           <h2>What we collect</h2>
           <ul>
             <li>
-              <strong>We do not ask you to create an account, and we do not ask children for
-              personal information.</strong>{' '}
+              <strong>You do not need an account to read or learn here, and we do not ask
+              children for personal information.</strong>{' '}
               You can read every article and use every tool without giving us anything about
-              yourself.
+              yourself. An account is only needed if you choose to post in the Farmers Forum
+              or list produce on the Marketplace; then we store the name and email address
+              you sign up with, and what you post, so your posts and listings can be shown
+              and managed.
             </li>
             <li>
               <strong>If you ask a question in our Community</strong>, we store the name,
@@ -51,12 +54,40 @@ export default function PrivacyPage() {
               personal detail is sent with it.
             </li>
           </ul>
-          <h2>Cookies and adverts</h2>
+          <h2>Cookies, analytics and adverts</h2>
           <ul>
             <li>
-              This site may show adverts (for example through Google AdSense) when that is
-              switched on. Advertising partners may use cookies to show adverts that fit what you
-              like. You can control cookies in your browser settings.
+              <strong>Cookies.</strong> Cookies are small files a website saves in your
+              browser. We and our partners use them to keep the site working, remember
+              basic preferences, measure visits and show adverts. You can block or delete
+              cookies in your browser settings; the articles and tools will still work.
+            </li>
+            <li>
+              <strong>Analytics.</strong> We use analytics tools (Google Tag Manager /
+              Google Analytics and Vercel Analytics) to count visits and see which articles
+              and tools farmers use most, so we can improve them. These tools may use
+              cookies and record technical details such as pages visited, device type and
+              approximate location. We look at totals and trends, not at individual people,
+              and we do not sell this information.
+            </li>
+            <li>
+              <strong>Adverts.</strong> This site shows, or may show, adverts served by
+              Google AdSense and other third-party advertising partners. Third-party
+              vendors, including Google, use cookies to serve adverts based on your earlier
+              visits to this site and other websites. Google&rsquo;s use of advertising
+              cookies enables it and its partners to serve adverts to you based on your
+              visits to this site and other sites on the internet.
+            </li>
+            <li>
+              <strong>Your choices.</strong> You can opt out of personalised advertising in{' '}
+              <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">
+                Google Ads Settings
+              </a>
+              , or opt out of some third-party vendors&rsquo; cookies at{' '}
+              <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+                aboutads.info
+              </a>
+              . You can also control cookies in your browser settings at any time.
             </li>
             <li>We do not run adverts aimed at collecting personal information from children.</li>
           </ul>
@@ -64,6 +95,20 @@ export default function PrivacyPage() {
           <p>
             Some articles may link to other websites. We are not responsible for the content or
             privacy practices of those sites.
+          </p>
+          <h2>Contact us about privacy</h2>
+          <p>
+            Questions about this policy, or about information you have shared with us? Email
+            us at <strong>info@joetech360.ng</strong> and we will help. That is the email
+            for the team behind Greennest Hub.
+          </p>
+          <h2>How long we keep information, and your rights</h2>
+          <p>
+            We keep emails, community questions, forum posts and marketplace listings only
+            for as long as they are needed to run the site and answer you. You may ask us
+            what personal information we hold about you, ask us to correct it, or ask us to
+            delete it — email <strong>info@joetech360.ng</strong> and we will act on your
+            request. We do not sell personal information to anyone.
           </p>
           <h2>Parents</h2>
           <p>
