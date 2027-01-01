@@ -37,6 +37,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
+    // Demo/sample listings must not be indexed as real offers.
+    robots: { index: false, follow: true },
     openGraph: {
       type: "website",
       siteName: "Greennest Hub",

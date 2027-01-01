@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   description:
     "Buy fresh produce straight from Nigerian farmers — rice, maize, garri, beans, yam, tomatoes and more. Listings from your state come first.",
   alternates: { canonical: `${SITE_URL}/marketplace` },
+  // Demo mode: sample listings only, not real sellers yet — keep out of
+  // search indexes until real farmer listings are live.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     siteName: "Greennest Hub",

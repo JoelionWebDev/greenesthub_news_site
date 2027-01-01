@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "Farmers: create a free account and list your produce on the Greennest Hub Marketplace. Buyers across Nigeria will see it — listings from their state come first.",
   alternates: { canonical: `${SITE_URL}/marketplace/sell` },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     siteName: "Greennest Hub",

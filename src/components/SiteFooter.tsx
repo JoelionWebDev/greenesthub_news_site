@@ -15,6 +15,7 @@ const FOOTER_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
   { href: '/stats', label: 'Site Statistics' },
 ];
 
@@ -42,7 +43,7 @@ export default function SiteFooter() {
         </nav>
       </div>
       <p className="footer-copy">
-        © 2026 Greennest Hub — farming knowledge for Nigeria and Africa.
+        © 2027 Greennest Hub — farming knowledge for Nigeria and Africa.
       </p>
     </footer>
   );
